@@ -605,7 +605,36 @@ html { scroll-padding-top: var(--header-height); }
 </style>
 
 
-</head>
+<style>/* A single bridge between the historical evidence and Falcons’ proposal. */
+#jetisu,#aral-evidence{scroll-margin-top:86px}
+.jetisu-bridge{margin-top:1.1rem;padding-top:.9rem;border-top:1px solid rgba(181,145,72,.35)}
+.jetisu-bridge p{font-size:.95rem;line-height:1.5;margin:.1rem 0 .65rem}
+.jetisu-action{display:inline-flex;align-items:center;gap:.65rem;background:#12645d;color:#fffdf7!important;text-decoration:none;border-radius:.3rem;padding:.6rem .85rem;font-weight:720;font-size:.9rem;line-height:1.4;min-height:44px}
+.jetisu-action:hover{background:#0d4f49}
+.jetisu-action:focus-visible,.jetisu-details summary:focus-visible,.jetisu-back:focus-visible{outline:3px solid #a47632;outline-offset:4px}
+.jetisu-lab{background:radial-gradient(ellipse at 90% 5%,#e3e9de 0%,transparent 44%),#f4f0e7;color:#142a2a;border-top:1px solid #d6d9cf}
+.jetisu-top{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:end;gap:clamp(12px,4vw,45px);margin-bottom:clamp(16px,3vw,38px)}
+.jetisu-lab .eyebrow{color:#12645d}
+.jetisu-lab h2{font-family:var(--serif,Georgia,serif);font-weight:500;font-size:clamp(2.1rem,5vw,4.55rem);line-height:1.05;letter-spacing:-.04em;margin:.3em 0 .23em;overflow-wrap:break-word}
+.jetisu-lede{max-width:33em;margin:0;line-height:1.55}
+.jetisu-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border:1px solid #d6d9cf;border-radius:.4rem;background:#fcfaf4;justify-items:stretch}
+.jetisu-facts div{text-align:center;padding:clamp(9px,2vw,18px) 6px}
+.jetisu-facts div + div{border-left:1px solid #d6d9cf}
+.jetisu-facts dt{font-family:var(--serif,Georgia,serif);font-size:clamp(1.65rem,3vw,2.5rem);line-height:1;color:#12645d;font-variant-numeric:tabular-nums}
+.jetisu-facts dd{margin:.32rem 0 0;font-size:.82rem;font-weight:700}
+.jetisu-flow,.jetisu-plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,16px)}
+.jetisu-flow{list-style:none;padding:0;margin:0 0 1rem}
+.jetisu-flow li,.jetisu-plan>div{padding:clamp(11px,2vw,23px);background:#fcfaf4;border:1px solid #d6d9cf;border-radius:.4rem}
+.jetisu-flow h3,.jetisu-plan h3{font-size:1rem;font-family:inherit;font-weight:760;line-height:1.3;margin:.35rem 0 .3rem}
+.jetisu-flow p,.jetisu-plan p{font-size:.91rem;line-height:1.5;margin:0;color:#365652}
+.jetisu-no{font-size:.72rem;font-weight:800;letter-spacing:.12em;color:#12645d}
+.jetisu-details{border-top:1px solid #d6d9cf;border-bottom:1px solid #d6d9cf}
+.jetisu-details summary{cursor:pointer;color:#155851;font-weight:750;padding:.75rem 0;min-height:44px}
+.jetisu-plan{padding-bottom:.8rem}
+.jetisu-note{font-size:.83rem;line-height:1.45;color:#365652;margin:.8rem 0 .25rem}
+.jetisu-back{font-size:.86rem;color:#155851;text-underline-offset:.15em}
+@media(max-width:710px){.jetisu-top,.jetisu-flow,.jetisu-plan{grid-template-columns:1fr}.jetisu-flow li{padding:.68rem .82rem}.jetisu-facts{max-width:460px}.jetisu-lab h2{font-size:clamp(1.85rem,9vw,3rem)}}
+</style></head>
 <body>
 <a class="skip" href="#main">Мазмұнға өту</a>
 <header class="site-header">
@@ -739,8 +768,45 @@ html { scroll-padding-top: var(--header-height); }
         <button type="button" data-aral-year="2007" aria-pressed="false">14.04.2007</button>
       </div>
       <p class="earth-credit"><a href="https://science.nasa.gov/earth/earth-observatory/north-aral-sea-recovery-7645/" rel="noopener noreferrer" target="_blank">NASA Earth Observatory / Jesse Allen · MODIS Rapid Response Team · Terra ↗</a></p>
+      <div class="jetisu-bridge">
+        <p>Суреттер Аралдағы өзгерісті салыстыруға мүмкіндік береді. Сол бақылау әдісін мектептегі шағын тәжірибеде қолданып көрейік.</p>
+        <a class="jetisu-action" href="#jetisu">Осы тәсілді Жетісуда сынау <span aria-hidden="true">↓</span></a>
+      </div>
     </div>
   </section>
+
+  <section id="jetisu" class="jetisu-lab section-pad" aria-labelledby="jetisu-title">
+    <div class="page-width">
+      <div class="jetisu-top">
+        <div>
+          <p class="eyebrow">FALCONS ҰСЫНЫСЫ · 2027 ЖЫЛҒЫ ПИЛОТ ЖОСПАРЫ</p>
+          <h2 id="jetisu-title">Жетісу: болашақ зертханасы.</h2>
+          <p class="jetisu-lede">Үш ауыл мектебі бір тасымалды ғылыми жинақты кезекпен пайдаланады. Оқушылар топырақ ылғалын өлшеп, болжамын өз дерегімен тексереді.</p>
+        </div>
+        <dl class="jetisu-facts">
+          <div><dt>3</dt><dd>мектеп</dd></div>
+          <div><dt>60</dt><dd>оқушы</dd></div>
+          <div><dt>6</dt><dd>апта</dd></div>
+        </dl>
+      </div>
+      <ol class="jetisu-flow" aria-label="Топырақ ылғалын зерттеу">
+        <li><span class="jetisu-no" aria-hidden="true">01</span><h3>Бірдей жағдай жаса</h3><p>Бірдей топырақ пен су мөлшерін қолдан. Бір үлгіні ашық қалдыр, екіншісін жабынмен жап.</p></li>
+        <li><span class="jetisu-no" aria-hidden="true">02</span><h3>Өлше және салыстыр</h3><p>Ылғалды бірдей уақытта өлшеп, нәтижені күндер бойынша графикке түсір. Айырмашылықты графиктен көрсет.</p></li>
+        <li><span class="jetisu-no" aria-hidden="true">03</span><h3>Қорытындыңды тексер</h3><p>Болжамыңды өлшеммен салыстыр. ЖИ түсіндірме ұсынса, оны мұғаліммен бірге өз өлшемдерің арқылы тексер.</p></li>
+      </ol>
+      <details class="jetisu-details">
+        <summary>Ұсыныстың негіздемесі мен толық жоспары</summary>
+        <div class="jetisu-plan">
+          <div><h3>Қай жерде?</h3><p>Ақсу ауданы бастапқы нұсқа ретінде қарастырылады. Мектептерді таңдамас бұрын қолдағы жабдықты, мұғалімдердің қатысуға дайындығын және жинақты тасымалдау мүмкіндігін тексереміз.</p></div>
+          <div><h3>Алты аптада не істейміз?</h3><p>Алдымен мұғалімдерге жинақты таныстырып, оқушыларға бастапқы тапсырма береміз. Кейін мектептер жинақты кезекпен қолданып, өлшемдерін жинайды. Соңында топтар нәтижелерін салыстырып, не байқағанын қорғайды.</p></div>
+          <div><h3>Нәтижені қалай бағалаймыз?</h3><p>Бастапқы және соңғы практикалық тапсырмаларды салыстырамыз. Оқушының өлшемді дұрыс жүргізуін, графикті түсіндіруін және дерекке сүйеніп қорытынды жасауын қараймыз. Мұғалімдердің кері байланысын бөлек жинаймыз.</p></div>
+        </div>
+      </details>
+      <p class="jetisu-note">Бұл іске асқан жоба емес, Falcons командасының ұсынысы. Пилоттың нәтижесі болмаса, оның тиімділігі туралы қорытынды жасалмайды.</p>
+      <a class="jetisu-back" href="#aral-evidence">Арал суреттеріне оралу</a>
+    </div>
+  </section>
+
 
   <section id="future" class="future section-dark section-pad" aria-labelledby="future-title">
     <div class="page-width">
