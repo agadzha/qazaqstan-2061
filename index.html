@@ -589,6 +589,14 @@ html { scroll-padding-top: var(--header-height); }
 .film-year { margin: 12px 0 10px; letter-spacing: -.07em; }
 .atlas-title-block h1 { line-height: 1; letter-spacing: -.075em; }
 
+
+.amanat-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.amanat-summary article{border:1px solid var(--line);background:#faf8f1;padding:clamp(18px,3vw,36px)}
+.amanat-summary .eyebrow{color:#1f5464}.amanat-summary h3{font:clamp(1.5rem,3.1vw,2.6rem)/1.1 var(--serif);margin:10px 0 12px}
+.amanat-summary a{display:inline-flex;min-height:44px;align-items:center;color:#1f5464;text-decoration:underline;text-underline-offset:4px;font-weight:700;margin-top:5px}
+.amanat-message{border-left:3px solid #1f5464;padding:10px 16px;margin:22px 0 0;color:var(--ink)}
+#amanat-download-saved{margin-top:12px}
+@media(max-width:680px){.amanat-summary{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 
@@ -779,7 +787,7 @@ html { scroll-padding-top: var(--header-height); }
                 <div><dt>НЕ ҰТАМЫЗ?</dt><dd id="mission-benefit"></dd></div>
                 <div><dt>ҚАНДАЙ ҚИЫНДЫҚ ҚАЛАДЫ?</dt><dd id="mission-cost"></dd></div>
               </dl>
-              <a class="mission-transfer" id="mission-transfer" href="#capsule">Шешімге мөр басу <span aria-hidden="true">↘</span></a>
+              <a class="mission-transfer" id="mission-transfer" href="#capsule">Қорытындыны оқу <span aria-hidden="true">↘</span></a>
             </div>
           </div>
         </div>
@@ -809,50 +817,15 @@ html { scroll-padding-top: var(--header-height); }
 
   <section id="capsule" class="capsule page-width section-pad" aria-labelledby="capsule-title">
     <div class="section-head">
-      <div><p class="eyebrow section-index"><span>04</span> / УАҚЫТ КАПСУЛАСЫ</p><h2 id="capsule-title">Аманат <em>мөрі.</em></h2></div>
-      <p class="section-intro">Бір тарихи дерек пен бір шешімді біріктір. Өзің таңдаған қадамды 2061 жылға арналған музей ашықхатына айналдыр.</p>
+      <div><p class="eyebrow section-index"><span>04</span> / УАҚЫТ КАПСУЛАСЫ</p><h2 id="capsule-title">2061 жылға <em>аманат.</em></h2></div>
+      <p class="section-intro">Кейінгі ұрпаққа не қалдырамыз? Тәуелсіздіктің 35 жылындағы тарихты және сол тарихтан алған бір сабақты.</p>
     </div>
-    <div class="seal-layout">
-      <article class="seal-card" id="seal-card" data-seal="aral" aria-labelledby="seal-choice">
-        <div class="seal-card-top"><span>QAZAQSTAN 2061</span><span id="seal-code">FALCONS</span></div>
-        <div class="seal-card-body">
-          <p class="eyebrow">СЕНІҢ 2061-ГЕ ШЕШІМІҢ</p>
-          <h3 id="seal-choice">Қандай із қалдырасың?</h3>
-          <p id="seal-fact">Шешім залына барып, бір тарихи дерекке сүйенген нұсқаны таңда.</p>
-          <p id="seal-action" hidden></p>
-          <p id="seal-note" class="seal-note" hidden></p>
-        </div>
-        <div class="seal-card-bottom"><span>ҚАЗАҚСТАН / АМАНАТ</span><span>МУЗЕЙ АШЫҚХАТЫ</span></div>
-        <div class="seal-imprint" aria-hidden="true"><span id="seal-art"></span><b>2061</b></div>
-      </article>
-      <div class="seal-workbench">
-        <div id="seal-empty">
-          <h3>Алдымен шешім қабылда</h3>
-          <p>Таңдауың ашықхатқа түседі. Оған бүгіннен бастауға болатын бір қадам қосылады.</p>
-          <a href="#future" class="button button-ink">2061-ден хабарды ашу <span aria-hidden="true">↑</span></a>
-        </div>
-        <form id="capsule-form" hidden>
-          <h3>Мөрді дайында</h3>
-          <p id="capsule-privacy" class="form-note">Ашықхат осы браузерде ғана сақталады. Ұзаққа сақтау үшін PNG немесе TXT жүктеп ал. Жеке дерек жазба.</p>
-          <details class="seal-personalize">
-            <summary>Өз сөзіңді қосу</summary>
-            <div class="textarea-label"><label for="capsule-message">Келесі ұрпаққа бір сөйлем</label><output id="capsule-count" for="capsule-message">0 / 120</output></div>
-            <textarea id="capsule-message" maxlength="120" rows="3" placeholder="Біз бүгіннен бастап…" aria-describedby="capsule-privacy"></textarea>
-          </details>
-          <button type="submit" class="button button-ink">Мөр басу <span aria-hidden="true">◉</span></button>
-        </form>
-        <p id="capsule-status" role="status" class="form-status"></p>
-        <div id="saved-capsule" class="seal-downloads" hidden>
-          <p class="eyebrow" id="saved-state">МӨР БАСЫЛДЫ</p>
-          <div class="saved-actions">
-            <button id="download-image" type="button" class="button button-ink">PNG жүктеу ↓</button>
-            <button id="download-capsule" type="button" class="button button-outline">TXT ↓</button>
-            <button id="delete-capsule" type="button" class="text-link reset-button">Ашықхатты өшіру</button>
-          </div>
-        </div>
-        <p id="legacy-capsule" hidden>Бұрынғы жеке хатың сақталған. <button id="download-legacy" type="button" class="text-link reset-button">Хатты жүктеу</button></p>
-      </div>
+    <div class="amanat-summary">
+      <article><p class="eyebrow">01 · НЕ САҚТАЙМЫЗ?</p><h3>Тәуелсіздіктің 35 жетістігі</h3><p>Оқиғалардың жылын, маңызын және дереккөзін бір мұрағатқа жинадық. Кейінгі ұрпақ әр деректі өзі тексере алады.</p><a href="#archive">Мұрағатты ашу ↗</a></article>
+      <article><p class="eyebrow">02 · НЕ ҰСЫНАМЫЗ?</p><h3>Шешімнің нәтижесін өлшеңдер</h3><p>Мысалы, Аралды қалпына келтіру жұмысын судың көлемі мен тұздылығы арқылы бағалауға болады. Шешім қабылдамас бұрын дерекке қараңдар, ал жұмыстан кейін нәтижесін ашық жариялаңдар.</p><a href="#aral-current">Арал мысалын көру ↗</a></article>
     </div>
+    <p class="amanat-message"><strong>Келесі ұрпаққа бір сөйлем:</strong> Өткенді дерекпен сақтаңдар, болашақты нәтижемен бағалаңдар.</p>
+    <button type="button" id="amanat-download-saved" class="text-link" hidden>Бұрын сақтаған хатты жүктеу ↓</button>
   </section>
   <section id="finale" class="atlas-finale" aria-labelledby="finale-title">
     <div class="finale-background" aria-hidden="true"></div>
@@ -860,7 +833,7 @@ html { scroll-padding-top: var(--header-height); }
       <p class="eyebrow">QAZAQSTAN 2061 · FALCONS</p>
       <h2 id="finale-title">Келесі карта<br>бүгін басталады.</h2>
       <p id="finale-note">Өткеннің ізі картада қалды. Болашаққа қандай із қалдырарыңды өзің шешесің.</p>
-      <a href="#capsule" class="button atlas-primary" id="finale-action">Аманатымды ашу <span aria-hidden="true">↗</span></a>
+      <a href="#capsule" class="button atlas-primary" id="finale-action">2061 жылға аманатты оқу <span aria-hidden="true">↗</span></a>
       <a href="#atlas" class="atlas-secondary">Картаға қайта оралу</a>
       <p class="finale-credit">2061 · ЖИ көмегімен жасалған көркем көрініс</p>
     </div>
@@ -870,7 +843,7 @@ html { scroll-padding-top: var(--header-height); }
   <div class="page-width">
     <p class="eyebrow">05 / ЖОБА ТУРАЛЫ</p>
     <div class="footer-main"><div><a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">◉</span><span>QAZAQSTAN<span class="brand-year">2061</span></span></a><p>Қазақстанның 35 жылдық жетістіктері: болашақ ұрпаққа уақыт капсуласы.</p></div><div class="footer-right"><span class="eyebrow">КОМАНДА</span><h3>Falcons</h3><p>Тарихты тану. Болашақты елестету. Аманатты сақтау.</p></div></div>
-    <div class="project-disclosure"><p><strong>Жоба тақырыбы:</strong> «Қазақстанның 35 жылдық жетістіктері: болашақ ұрпаққа уақыт капсуласы».</p><p><strong>Жасанды интеллект қолданылуы:</strong> ChatGPT және ImageGen жобаның тұжырымдамасын, мәтіннің бастапқы нұсқасын, интерфейсті, кодты және көркем иллюстрацияларды әзірлеуге көмектесті. Орбиталық бейне ЖИ иллюстрациясы негізінде анимацияланды. Аралдың тарихи спутниктік суреттері NASA Earth Observatory мұрағатынан алынды. Тарихи жазбаларда дереккөздер көрсетілген; Шешім залындағы жағдайлар — ойдан құрастырылған. Аманат ашықхаты тек осы құрылғыда сақталады.</p><p>Falcons командасының финалдық редакциялық тексерісі мен авторлық үлесін конкурсқа тапсыру алдында нақтылау қажет.</p></div><div class="footer-bottom"><span>2026 · Интерактивті медиа-жоба</span><a href="#archive">Дереккөздер мен архив ↑</a><a href="#home">Басты бет ↑</a></div>
+    <div class="project-disclosure"><p><strong>Жоба тақырыбы:</strong> «Қазақстанның 35 жылдық жетістіктері: болашақ ұрпаққа уақыт капсуласы».</p><p><strong>Жасанды интеллект қолданылуы:</strong> ChatGPT және ImageGen жобаның тұжырымдамасын, мәтіннің бастапқы нұсқасын, интерфейсті, кодты және көркем иллюстрацияларды әзірлеуге көмектесті. Орбиталық бейне ЖИ иллюстрациясы негізінде анимацияланды. Аралдың тарихи спутниктік суреттері NASA Earth Observatory мұрағатынан алынды. Тарихи жазбаларда дереккөздер көрсетілген; Шешім залындағы жағдайлар — ойдан құрастырылған.</p><p>Falcons командасының финалдық редакциялық тексерісі мен авторлық үлесін конкурсқа тапсыру алдында нақтылау қажет.</p></div><div class="footer-bottom"><span>2026 · Интерактивті медиа-жоба</span><a href="#archive">Дереккөздер мен архив ↑</a><a href="#home">Басты бет ↑</a></div>
   </div>
 </footer>
 <script type="application/json" id="achievements-data">[{"id":"01-independence","year":1991,"date":"1991-12-16","category":"Мемлекет","title":"Қазақстан тәуелсіздігін жариялады","description":"16 желтоқсанда Қазақстанның мемлекеттік тәуелсіздігі туралы конституциялық заң қабылданды.","impact":"Ел ішкі және сыртқы саясатын дербес айқындауға құқықтық негіз қалыптастырды.","sourceName":"Әділет — Қазақстан Республикасының мемлекеттік тәуелсіздігі туралы заң","sourceUrl":"https://adilet.zan.kz/eng/docs/Z910004400_","evidence":"1991 жылғы 16 желтоқсандағы заңның 1-бабы Қазақстанды тәуелсіз, демократиялық, құқықтық мемлекет деп жариялайды.","verifiedOn":"2026-12-06","status":"verified"},{"id":"02-un-membership","year":1992,"date":"1992-03-02","category":"Мемлекет","title":"БҰҰ-ға мүше болдық","description":"2 наурызда Біріккен Ұлттар Ұйымының Бас Ассамблеясы Қазақстанды ұйымға қабылдады.","impact":"Қазақстан халықаралық дипломатия мен жаһандық ынтымақтастыққа қатыса бастады.","sourceName":"БҰҰ Бас Ассамблеясы, A/RES/46/224","sourceUrl":"https://digitallibrary.un.org/record/147692","evidence":"Бас Ассамблеяның 46/224 қарары 1992 жылғы 2 наурызда қабылданған.","verifiedOn":"2026-12-06","status":"verified"},{"id":"03-state-symbols","year":1992,"date":"1992-06-04","category":"Мемлекет","title":"Мемлекеттік рәміздер бекітілді","description":"4 маусымда тәуелсіз Қазақстанның жаңа мемлекеттік рәміздері бекітілді.","impact":"Көк ту мен елтаңба ұлттық бірегейліктің нышанына айналды.","sourceName":"Қазақстанның мемлекеттік порталы — Мемлекеттік рәміздер күні","sourceUrl":"https://www.gov.kz/org/kgd-akmola/press/news/details/212396?lang=en","evidence":"Мемлекеттік рәміздердің алғаш рет 1992 жылғы 4 маусымда бекітілгені көрсетілген. Қазіргі әнұран кейін, 2006 жылы қабылданған.","verifiedOn":"2026-12-06","status":"verified"},{"id":"04-bolashak","year":1993,"date":"1993-11-05","category":"Білім","title":"«Болашақ» стипендиясы құрылды","description":"5 қарашада халықаралық «Болашақ» стипендиясы тағайындалды.","impact":"Қазақстандық жастарға шетелде білім алып, елге жаңа тәжірибе әкелуге мүмкіндік туды.","sourceName":"Қазақстанның ресми елдік профилі (2020), «Society & Education»","sourceUrl":"https://www.gov.kz/uploads/2020/12/27/4d25dfd8ea1e19b5488d44e2528a8e12_original.17964681.pdf#page=106","evidence":"Ресми елдік профиль бағдарлама 1993 жылғы 5 қарашада Президент жарлығымен құрылғанын растайды.","verifiedOn":"2026-12-06","status":"verified"},{"id":"05-tenge","year":1993,"date":"1993-11-15","category":"Экономика","title":"Ұлттық валюта — теңге айналымға енгізілді","description":"15 қарашада тәуелсіз Қазақстанның ұлттық валютасы айналымға шықты.","impact":"Дербес ақша-несие саясатын жүргізу мүмкіндігі қалыптасты.","sourceName":"Қазақстан Ұлттық Банкі — Ұлттық валютаның тарихы","sourceUrl":"https://nationalbank.kz/en/page/currency-history","evidence":"Ұлттық Банктің тарихи хронологиясында 1993 жылғы 15 қараша теңгенің айналымға енгізілген күні ретінде көрсетіледі.","verifiedOn":"2026-12-06","status":"verified"},{"id":"06-nuclear-disarmament","year":1995,"date":"1995-04","category":"Мемлекет","title":"Ядролық арсеналдан бас тарту","description":"Сәуірде Қазақстан аумағында қалған соңғы ядролық оқтұмсық Ресейге жеткізілді.","impact":"Ядролық қарусыздану және халықаралық қауіпсіздікті нығайту жолында нақты қадам жасалды.","sourceName":"МАГАТЭ, Bulletin — Upgrading Nuclear Safeguards in Kazakhstan","sourceUrl":"https://www.iaea.org/sites/default/files/bulletin462.pdf#page=28","evidence":"МАГАТЭ бюллетені соңғы ядролық оқтұмсықтың Ресейге 1995 жылдың сәуірінде жіберілгенін көрсетеді.","verifiedOn":"2026-12-06","status":"verified"},{"id":"07-constitution","year":1995,"date":"1995-08-30","category":"Мемлекет","title":"Конституция қабылданды","description":"30 тамызда республикалық референдумда Қазақстан Конституциясы қабылданды.","impact":"Мемлекеттік құрылыс пен азаматтардың құқықтарының тарихи құқықтық негізі бекітілді.","sourceName":"Әділет — 1995 жылғы Конституцияның деректемелері","sourceUrl":"https://old.adilet.zan.kz/eng/docs/K950001000_/info","evidence":"Құжат 1995 жылғы 30 тамызда республикалық референдумда қабылданған. Бұл тарихи оқиға, қолданыстағы Конституция туралы тұжырым емес.","verifiedOn":"2026-12-06","status":"verified"},{"id":"08-capital","year":1997,"date":"1997-12-10","category":"Қалалар","title":"Жаңа астана","description":"10 желтоқсаннан бастап Ақмола Қазақстанның астанасы болды. 1998 жылы қала Астана деп аталды.","impact":"Елдің орталығында жаңа саяси, мәдени және экономикалық орталық қалыптасты.","sourceName":"Қазақстанның мемлекеттік порталы — Астана күні","sourceUrl":"https://www.gov.kz/org/maslikhat-ulken-naryn/press/news/details/1029649?lang=en","evidence":"Ресми хабарлама астананың 1997 жылғы 10 желтоқсанда Ақмолаға көшірілгенін, 1998 жылғы 6 мамырда Астана атауы берілгенін көрсетеді.","verifiedOn":"2026-12-06","status":"verified"},{"id":"09-national-fund","year":2000,"date":"2000","category":"Экономика","title":"Ұлттық қор құрылды","description":"Мемлекеттік қаражаттың ұзақ мерзімді жинақтарын қалыптастыру үшін Қазақстанның Ұлттық қоры құрылды.","impact":"Мұнай бағасының құбылмалылығына тәуелділікті азайту және келешек ұрпақ үшін қор жинау тетігі пайда болды.","sourceName":"Қазақстан Ұлттық Банкі — 2004 жылғы баяндама","sourceUrl":"https://nationalbank.kz/file/download/8105#page=2","evidence":"Ұлттық Банктің баяндамасында қордың 2000 жылы құрылғаны және мақсаты ұзақ мерзімді жинақ, тұрақтылық пен ұрпақаралық әділдік екені жазылған.","verifiedOn":"2026-12-06","status":"verified"},{"id":"10-yasawi-unesco","year":2003,"date":"2003","category":"Мәдениет","title":"Қожа Ахмет Ясауи кесенесінің әлемдік мәртебесі","description":"Түркістандағы Қожа Ахмет Ясауи кесенесі ЮНЕСКО-ның Бүкіләлемдік мұра тізіміне енгізілді.","impact":"Қазақстанның тарихи сәулет мұрасы халықаралық деңгейде танылып, оны қорғаудың маңызы артты.","sourceName":"ЮНЕСКО — Қазақстанның Бүкіләлемдік мұра нысандары","sourceUrl":"https://whc.unesco.org/en/statesparties/kz","evidence":"ЮНЕСКО тізімінде Қожа Ахмет Ясауи кесенесінің тіркелген жылы — 2003.","verifiedOn":"2026-12-06","status":"verified"},{"id":"11-kokaral","year":2005,"date":"2005-08","category":"Экология","title":"Көкарал бөгеті салынды","description":"Солтүстік Арал теңізін үлкен Аралдан бөліп тұратын 13 шақырымдық Көкарал бөгетінің құрылысы аяқталды.","impact":"Солтүстік Аралдағы су деңгейін тұрақтандыру және экологиялық жағдайды жақсарту үшін маңызды мүмкіндік ашылды.","sourceName":"Дүниежүзілік банк — Сырдария мен Солтүстік Арал теңізі жобасы","sourceUrl":"https://documents1.worldbank.org/curated/en/800011468038940269/pdf/SYNAS120PID1PC1ted0after0PCN0review.pdf#page=2","evidence":"Жобаның ресми құжаты 13 шақырымдық бөгеттің құрылысы 2005 жылдың тамызында аяқталғанын растайды.","verifiedOn":"2026-12-06","status":"verified"},{"id":"12-egov","year":2006,"date":"2006-04-12","category":"Ғылым","title":"Электрондық үкімет іске қосылды","description":"12 сәуірде eGov.kz порталы іске қосылды.","impact":"Мемлекеттік қызметтерді қашықтан алу үшін цифрлық инфрақұрылымның негізі қаланды.","sourceName":"Қазақстанның электрондық үкіметі — eGov.kz порталына 20 жыл","sourceUrl":"https://beta.egov.kz/memleket/entities/aqmola-selinograd/press/news/details/1200003","evidence":"Ресми мерейтойлық материал порталдың 2006 жылы 12 сәуірде іске қосылғанын растайды.","verifiedOn":"2026-12-06","status":"verified"},{"id":"13-research-university","year":2010,"date":"2010-09","category":"Білім","title":"Назарбаев Университеті алғашқы студенттерін қабылдады","description":"Қыркүйекте университеттің дайындық бағдарламасына алғашқы студенттер қабылданды.","impact":"Отандық зерттеу университетінің халықаралық бағыттағы жоғары білім беру ортасы қалыптасты.","sourceName":"Назарбаев Университеті — NU Milestones, Strategy 2020","sourceUrl":"https://nu.edu.kz/wp-content/uploads/2025/11/nu_strategy-2020_eng.pdf#page=25","evidence":"Университеттің ресми стратегиясындағы хронология 2010 жылдың қыркүйегіндегі алғашқы студенттерді қабылдауды растайды.","verifiedOn":"2026-12-06","status":"verified"},{"id":"14-osce-summit","year":2010,"date":"2010-12-01","category":"Мемлекет","title":"ЕҚЫҰ-ның Астана саммиті","description":"1–2 желтоқсанда Астана Еуропадағы қауіпсіздік және ынтымақтастық ұйымының саммитін қабылдады.","impact":"Қазақстан халықаралық қауіпсіздік мәселелерін талқылайтын дипломатиялық алаң ұсынды.","sourceName":"ЕҚЫҰ — Астана саммитінің ресми журналы, SUM(10).JOUR/1","sourceUrl":"https://resources.osce.org/sites/default/files/f/documents/1/7/75006.pdf#page=1","evidence":"Ресми журнал 2010 жылғы 1 желтоқсанда Астанада мемлекеттер басшыларының саммиті ашылғанын тіркейді.","verifiedOn":"2026-12-06","status":"verified"},{"id":"15-asian-winter-games","year":2011,"date":"2011-01-30","category":"Спорт","title":"VII қысқы Азия ойындары","description":"30 қаңтар – 6 ақпан аралығында Астана мен Алматы Қысқы Азия ойындарын өткізді. Қазақстан 32 алтын медаль жеңіп алды.","impact":"Ел халықаралық қысқы спорт жарыстарын өткізудің тәжірибесін жинады.","sourceName":"Қытай Олимпиада комитеті — 2011 жылғы VII қысқы Азия ойындары","sourceUrl":"https://en.olympic.cn/games/asian/2011-02-11/466355.html","evidence":"Олимпиада комитеті жарыстың күндері, қожайын ел және Қазақстанның 32 алтын, жалпы 70 медаль алғанын хабарлайды.","verifiedOn":"2026-12-06","status":"verified"},{"id":"16-almaty-metro","year":2011,"date":"2011-12-01","category":"Қалалар","title":"Алматы метросы ашылды","description":"1 желтоқсанда Қазақстандағы алғашқы метрополитен жұмысын бастады. Алғашқы желіде 7 станция болды.","impact":"Алматының қоғамдық көлігіне жаңа, жер асты көлік жүйесі қосылды.","sourceName":"Алматы қаласының әкімдігі — Метро","sourceUrl":"https://www.gov.kz/org/almaty/activities/7351?lang=ru&parentId=7200","evidence":"Әкімдік алғашқы метроның 2011 жылғы 1 желтоқсанда, 7 станциямен іске қосылғанын растайды.","verifiedOn":"2026-12-06","status":"verified"},{"id":"17-kazeosat","year":2014,"date":"2014-04-30","category":"Ғылым","title":"KazEOSat-1 ғарышқа ұшырылды","description":"30 сәуірде Қазақстанның Жерді қашықтан зондтайтын алғашқы жерсерігі Куру ғарыш айлағынан ұшырылды.","impact":"Жерді ғарыштан бақылап, картография мен табиғи ресурстарды зерттеуге арналған деректер алу мүмкіндігі пайда болды.","sourceName":"Қазақстанның цифрлық даму және аэроғарыш саласының ресми порталы — KazEOSat-1","sourceUrl":"https://www.gov.kz/org/maidd/projects/details/293?lang=ru","evidence":"Ресми жоба сипаттамасы KazEOSat-1 алғашқы қазақстандық Жерді қашықтан зондтау серігі екенін және 2014 жылғы 30 сәуірде ұшырылғанын растайды.","verifiedOn":"2026-12-06","status":"verified"},{"id":"18-dombra-kuy","year":2014,"date":"2014","category":"Мәдениет","title":"Домбыра күйі ЮНЕСКО тізімінде","description":"Қазақтың дәстүрлі домбыра күй өнері адамзаттың материалдық емес мәдени мұрасының репрезентативтік тізіміне енгізілді.","impact":"Ұрпақтан ұрпаққа жалғасатын музыкалық дәстүр халықаралық деңгейде танылды.","sourceName":"ЮНЕСКО — Kazakh traditional art of Dombra Kuy","sourceUrl":"https://ich.unesco.org/en/RL/kazakh-traditional-art-of-dombra-kuy-00996","evidence":"ЮНЕСКО 00996 номинациясы, 9.COM 10.23 шешімі: 2014 жылы репрезентативтік тізімге енгізілген.","verifiedOn":"2026-12-06","status":"verified"},{"id":"19-aimbetov","year":2015,"date":"2015-09-12","category":"Ғылым","title":"Айдын Айымбетовтің ғарыш сапары","description":"Айдын Айымбетов Халықаралық ғарыш станциясындағы сапарын аяқтап, 12 қыркүйекте Қазақстанға қонды.","impact":"Қазақстандық ғарышкерлердің халықаралық ғарыш бағдарламаларына қатысу дәстүрі жалғасты.","sourceName":"Еуропалық ғарыш агенттігі (ESA), 2015 жылғы 12 қыркүйек","sourceUrl":"https://www.esa.int/Newsroom/Press_Releases/Andreas_Mogensen_lands_after_a_busy_mission_on_Space_Station","evidence":"ESA баспасөз хабарламасы Айдын Айымбетовтің ХҒС сапарын аяқтағанын және 12 қыркүйекте қонғанын растайды.","verifiedOn":"2026-12-06","status":"verified"},{"id":"20-wto","year":2015,"date":"2015-11-30","category":"Экономика","title":"Дүниежүзілік сауда ұйымына мүшелік","description":"30 қарашада Қазақстан Дүниежүзілік сауда ұйымының 162-мүшесі болды.","impact":"Халықаралық сауда ережелеріне негізделген экономикалық қатынастарды дамыту мүмкіндігі кеңейді.","sourceName":"ДСҰ — Қазақстанның мүшелікке өтуі","sourceUrl":"https://www.wto.org/english/thewto_e/acc_e/a1_kazakhstan_e.htm","evidence":"ДСҰ-ның ресми елдік парағы Қазақстанның 162-мүше ретінде қабылданған күнін — 2015 жылғы 30 қарашаны — көрсетеді.","verifiedOn":"2026-12-06","status":"verified"},{"id":"21-un-security-council","year":2017,"date":"2017-01-01","category":"Мемлекет","title":"БҰҰ Қауіпсіздік Кеңесінің мүшелігі","description":"1 қаңтарда Қазақстан 2017–2018 жылдарға БҰҰ Қауіпсіздік Кеңесінің тұрақты емес мүшесі ретінде жұмысқа кірісті.","impact":"Ел бейбітшілік пен халықаралық қауіпсіздік туралы шешімдер қабылдауға қатысу мүмкіндігіне ие болды.","sourceName":"БҰҰ Қауіпсіздік Кеңесінің S/2017/19 құжаты","sourceUrl":"https://documents.un.org/api/symbol/access?l=en&s=S%2F2017%2F19&t=pdf#page=2","evidence":"БҰҰ құжатында Қазақстанның 2017 жылғы 1 қаңтардан бастап екі жылға тұрақты емес мүше ретінде міндеттеріне кіріскені жазылған.","verifiedOn":"2026-12-06","status":"verified"},{"id":"22-expo","year":2017,"date":"2017-06-10","category":"Ғылым","title":"EXPO 2017 — «Болашақ энергиясы»","description":"10 маусым – 10 қыркүйек аралығында Астанада болашақ энергиясына арналған мамандандырылған халықаралық көрме өтті.","impact":"3,9 миллионнан астам келушіні жинап, жаңартылатын энергия мен энергия тиімділігі жөнінде халықаралық пікір алмасуға жағдай жасады.","sourceName":"Халықаралық көрмелер бюросы (BIE) — Expo 2017 Astana","sourceUrl":"https://site.bie-paris.org/site/en/2017-astana","evidence":"BIE деректері: 137 қатысушы, 3 977 545 келуші, 2017 жылғы 10 маусымнан 10 қыркүйекке дейін.","verifiedOn":"2026-12-06","status":"verified"},{"id":"23-aifc","year":2018,"date":"2018","category":"Экономика","title":"Астана халықаралық қаржы орталығы ашылды","description":"АХҚО ресми түрде іске қосылып, Astana International Exchange биржасында сауда басталды.","impact":"Инвестиция, қаржы және қаржылық технологиялар үшін жаңа инфрақұрылым қалыптасты.","sourceName":"АХҚО — Орталықтың тарихы","sourceUrl":"https://aifc.kz/history/","evidence":"АХҚО-ның ресми хронологиясында 2018 жыл орталық пен AIX саудасының ресми іске қосылған жылы ретінде берілген.","verifiedOn":"2026-12-06","status":"verified"},{"id":"24-caspian-convention","year":2018,"date":"2018-08-12","category":"Мемлекет","title":"Каспий теңізі жөніндегі тарихи конвенция","description":"12 тамызда Ақтауда Каспий маңындағы бес мемлекет теңіздің құқықтық мәртебесі туралы конвенцияға қол қойды.","impact":"Ортақ теңіз ресурстары, қауіпсіздік және ынтымақтастық бойынша құқықтық негіз келісілді.","sourceName":"Қазақстан Сыртқы істер министрлігі — Каспий теңізінің құқықтық мәртебесі","sourceUrl":"https://www.gov.kz/org/mfa/press/article/details/591?lang=en","evidence":"СІМ бес мемлекет басшыларының 2018 жылғы 12 тамызда конвенцияға қол қойғанын растайды. Бұл қол қою күні, күшіне ену туралы мәлімдеме емес.","verifiedOn":"2026-12-06","status":"verified"},{"id":"25-astana-hub","year":2018,"date":"2018-11-06","category":"Ғылым","title":"Astana Hub іске қосылды","description":"6 қарашада халықаралық IT-стартаптар технопаркі ресми ашылды.","impact":"Технологиялық кәсіпкерлік пен инновациялық жобаларды қолдау үшін экожүйе құрылды.","sourceName":"Astana Hub — Алты жылдық даму қорытындысы","sourceUrl":"https://astanahub.com/ru/article/shest-let-stremitelnogo-rosta-dostizheniia-i-perspektivy-astana-hub","evidence":"Технопарктың ресми материалы оның 2018 жылғы 6 қарашада іске қосылғанын көрсетеді.","verifiedOn":"2026-12-06","status":"verified"},{"id":"26-leu-bank","year":2019,"date":"2019-10-17","category":"Ғылым","title":"МАГАТЭ-нің төмен байытылған уран банкі жұмысын бастады","description":"Өскемендегі Үлбі металлургия зауытында орналасқан МАГАТЭ-нің төмен байытылған уран банкі іске қосылды.","impact":"Бейбіт атом саласындағы отын жеткізілімінің халықаралық қауіпсіздігіне үлес қосылды.","sourceName":"МАГАТЭ — GOV/2020/28-GC(64)/5, Annex 9","sourceUrl":"https://www.iaea.org/sites/default/files/gc/gc64-5.pdf#page=53","evidence":"МАГАТЭ құжаты уранның алғашқы жеткізілімінен кейін банктің 2019 жылғы 17 қазанда жұмысын бастағанын растайды.","verifiedOn":"2026-12-06","status":"verified"},{"id":"27-qazvac","year":2021,"date":"2021-04-23","category":"Ғылым","title":"QazVac вакцинасының алғашқы партиясы","description":"Қазақстандық Биологиялық қауіпсіздік проблемалары ғылыми-зерттеу институтында COVID-19-ға қарсы QazVac вакцинасының алғашқы партиясы шығарылды.","impact":"Елдің биомедициналық зерттеу және отандық биопрепарат жасау тәжірибесі дамыды.","sourceName":"Қазақстан Денсаулық сақтау министрлігі — QazVac алғашқы партиясы","sourceUrl":"https://www.gov.kz/memleket/entities/dsm/press/news/details/192376?lang=ru","evidence":"Министрлік 2021 жылғы 23 сәуірде отандық вакцинаның 50 мың дозадан тұратын алғашқы партиясы жеткізілгенін хабарлайды. Медициналық тиімділік туралы тұжырым жасалмайды.","verifiedOn":"2026-12-06","status":"verified"},{"id":"28-wimbledon","year":2022,"date":"2022-07-09","category":"Спорт","title":"Уимблдондағы тарихи жеңіс","description":"Елена Рыбакина Уимблдон турнирінің әйелдер арасындағы жекелей сынында жеңіске жетті.","impact":"Қазақстан атынан өнер көрсететін спортшы алғаш рет «Үлкен дулыға» турнирінің жекелей чемпионы атанды.","sourceName":"Әйелдер теннисі қауымдастығы (WTA), 2022 жылғы 9 шілде","sourceUrl":"https://www.wtatennis.com/news/2672714/today-history-has-been-made-rybakina-praised-after-wimbledon-win","evidence":"WTA Рыбакинаның Уимблдон 2022 чемпионы болғанын және Қазақстан атынан жекелей Grand Slam титулын алған алғашқы ойыншы екенін хабарлайды.","verifiedOn":"2026-12-06","status":"verified"},{"id":"29-saiga","year":2023,"date":"2023-12","category":"Экология","title":"Киік популяциясы қалпына келе бастады","description":"IUCN киіктің жаһандық қорғау санатын «жойылып кету қаупі өте жоғары» деңгейінен «қауіпке жақын» деңгейіне өзгертті.","impact":"Қазақстандағы қорғау шаралары табиғи биоалуантүрлілікті сақтаудың маңызын көрсетті.","sourceName":"Табиғатты қорғаудың халықаралық одағы (IUCN) — 2023 жылғы Қызыл тізім жаңартуы","sourceUrl":"https://iucn.org/ru/press-release/202312/freshwater-fish-highlight-escalating-climate-impacts-species-iucn-red-list","evidence":"IUCN дерегі бойынша Қазақстандағы киік саны 2015–2022 жылдары 1100% артып, 2022 жылғы мамырда 1,3 млн дараға жетті; жаһандық санат CR-ден NT-ге өзгерді.","verifiedOn":"2026-12-06","status":"verified"},{"id":"30-olympic-judo","year":2024,"date":"2024-07-27","category":"Спорт","title":"Елдос Сметов — Олимпиада чемпионы","description":"Париж Олимпиадасында Елдос Сметов дзюдодан ерлердің 60 кг салмақ дәрежесінде алтын медаль жеңіп алды.","impact":"Қазақстандық спортшы үшінші Олимпиада медалін — бұл жолы алтынды — иеленіп, жас спортшыларға үлгі болды.","sourceName":"Халықаралық дзюдо федерациясы (IJF) — Париж 2024 нәтижелері","sourceUrl":"https://ijf.org/events/oly_2024/results","evidence":"IJF-тің ресми нәтижесінде ерлердің 60 кг салмағында 1-орын — Yeldos SMETOV (KAZ).","verifiedOn":"2026-12-06","status":"verified"},{"id":"31-world-nomad-games","year":2024,"date":"2024-09-08","category":"Мәдениет","title":"V Дүниежүзілік көшпенділер ойындары","description":"8–13 қыркүйекте Астана V Дүниежүзілік көшпенділер ойындарын өткізді. 21 спорт түрінен жарыстар ұйымдастырылды.","impact":"Көшпелі халықтардың дәстүрлері мен этноспортын әлемге таныстырудың халықаралық алаңы қалыптасты.","sourceName":"Қазақстанның мемлекеттік порталы — Мәдениет, World Nomad Games","sourceUrl":"https://www.gov.kz/article/64578?lang=en","evidence":"Ресми материал ойындардың 2024 жылғы 8–13 қыркүйекте өткенін, 89 елден шамамен 2500 спортшы қатысқанын көрсетеді.","verifiedOn":"2026-12-06","status":"verified"},{"id":"32-dostyk-moiynty","year":2025,"date":"2025-09-30","category":"Экономика","title":"Достық – Мойынты теміржолының екінші желісі","description":"30 қыркүйекте Достық – Мойынты теміржолының екінші желісі ресми іске қосылды.","impact":"Теміржол инфрақұрылымының өткізу мүмкіндігін кеңейту және транзиттік байланысты дамыту үшін маңызды қадам жасалды.","sourceName":"Ақорда — Достық – Мойынты екінші желісінің ашылуы","sourceUrl":"https://akorda.kz/ru/glava-gosudarstva-zapustil-vtoruyu-liniyu-zheleznoy-dorogi-dostyk-moyynty-3085745","evidence":"Президенттің ресми сайты желінің 2025 жылғы 30 қыркүйекте ашылғанын растайды.","verifiedOn":"2026-12-06","status":"verified"},{"id":"33-student-olympiads","year":2026,"date":"2026-05-25","category":"Білім","title":"Қазақстандық оқушылардың 1 026 халықаралық медалі","description":"2025–2026 оқу жылында қазақстандық оқушылар 37 халықаралық олимпиада мен ғылыми конкурста 1 026 медаль жеңіп алды.","impact":"Жас ұрпақтың ғылым мен білімдегі бәсекеге қабілеттілігін көрсетті.","sourceName":"Қазақстан Оқу-ағарту министрлігі, 2026 жылғы 25 мамыр","sourceUrl":"https://www.gov.kz/org/edu/press/news/details/1227304?lang=kk","evidence":"Министрлік дерегі: 190 алтын, 332 күміс, 504 қола, жиыны 1026 медаль. Бұл 2025–2026 оқу жылының нәтижесі.","verifiedOn":"2026-12-06","status":"verified"},{"id":"34-mangystau-unesco","year":2026,"date":"2026","category":"Мәдениет","title":"Маңғыстаудың жерасты мешіттері әлемдік мұра тізіміне енді","description":"Маңғыстаудың жартасқа қашалған бес қасиетті мешіт кешені ЮНЕСКО-ның Бүкіләлемдік мұра тізіміне қосылды.","impact":"Көшпелі мәдениет пен рухани сәулет мұрасының халықаралық танылуы оны сақтау міндетін күшейтті.","sourceName":"ЮНЕСКО — Rock Mosques and Associated Sacred Sites of Mangystau","sourceUrl":"https://whc.unesco.org/en/list/1760/","evidence":"ЮНЕСКО-ның 48 COM 8B.20 шешімі (2026) Маңғыстаудағы қасиетті жартас кешендерін тіркеді; елдің ресми парағында 2026 жылы енгізілгені көрсетілген.","verifiedOn":"2026-12-06","status":"verified"},{"id":"35-digital-government","year":2026,"date":"2026","category":"Ғылым","title":"Электрондық үкіметтің әлемдік рейтингінде 16-орын","description":"БҰҰ-ның 2026 жылғы EGDI электрондық үкіметті дамыту индексінде Қазақстан 16-орынға көтерілді.","impact":"2024 жылмен салыстырғанда сегіз орын жоғары нәтиже цифрлық мемлекеттік қызметтер мен инфрақұрылымның ілгерілеуін сипаттайды.","sourceName":"БҰҰ DESA — E-government Knowledgebase, Kazakhstan 2026","sourceUrl":"https://ekap.desa.un.org/DataCenter/Country/KAZ?year=2026","evidence":"UN DESA дерекқоры 2026 жылы EGDI рейтингі #16/194, индекс 0.9363, ал 2024 жылғы рейтинг #24 екенін көрсетеді.","verifiedOn":"2026-12-06","status":"verified"},{"id":"calendar-1994","year":1994,"date":"1994-12-05","category":"Мемлекет","title":"Будапешт меморандумы","description":"Қазақстан Ядролық қаруды таратпау туралы шартқа ядролық қаруы жоқ мемлекет ретінде қосылуына байланысты қауіпсіздік жөніндегі меморандумға қол қойылды.","sourceName":"ҚР Сыртқы істер министрлігі","sourceUrl":"https://www.gov.kz/org/mfa/press/article/details/579?lang=en","status":"verified","supplementary":true},{"id":"calendar-1996","year":1996,"date":"1996-09-30","category":"Мемлекет","title":"Ядролық сынақтарға тыйым салу туралы шартқа қол қойылды","description":"Қазақстан Ядролық сынақтарға жаппай тыйым салу туралы шартқа қол қойды.","sourceName":"Ядролық сынақтарға жаппай тыйым салу туралы шарт ұйымы","sourceUrl":"https://www.ctbto.org/our-mission/states-signatories","status":"verified","supplementary":true},{"id":"calendar-1998","year":1998,"date":"1998-05-06","category":"Қалалар","title":"Ақмола Астана деп аталды","description":"6 мамырда Ақмолаға Астана атауы берілді. 10 маусымда жаңа астананың халықаралық таныстырылымы өтті. Астана Ақмолаға бұдан бұрын, 1997 жылы көшірілген.","sourceName":"Астана қаласының әкімдігі","sourceUrl":"https://www.gov.kz/org/astana/?lang=ru","status":"verified","supplementary":true},{"id":"calendar-1999","year":1999,"date":"1999-02-25","category":"Қоғам","title":"Тәуелсіз Қазақстандағы алғашқы халық санағы","description":"Халық санағы 25 ақпан мен 4 наурыз аралығында жүргізілді. Бұл тәуелсіздік алғаннан кейінгі алғашқы ұлттық санақ болды.","sourceName":"ҚР Ұлттық статистика бюросы","sourceUrl":"https://www.gov.kz/org/stat/press/article/details/62826?lang=en","status":"verified","supplementary":true},{"id":"calendar-2001","year":2001,"date":"2001-09-22","category":"Мемлекет","title":"Рим Папасының Қазақстанға сапары","description":"Рим Папасы Иоанн Павел II Астанаға келді. Қазақстандағы сапары 22–25 қыркүйек аралығында өтті.","sourceName":"Ватиканның ресми мұрағаты","sourceUrl":"https://www.vatican.va/content/john-paul-ii/en/travels/2001/documents/kazakhstan_armenia_20010923_programma.html","status":"verified","supplementary":true},{"id":"calendar-2002","year":2002,"date":"2002-06-04","category":"Мемлекет","title":"АӨСШК-нің алғашқы саммиті","description":"Алматыда Азиядағы өзара іс-қимыл және сенім шаралары жөніндегі кеңестің алғашқы саммиті өтті. Қатысушылар ұйымның негізін қалаған Алматы актісін қабылдады.","sourceName":"АӨСШК Хатшылығы","sourceUrl":"https://www.s-cica.org/index.php?t=history&view=page","status":"verified","supplementary":true},{"id":"calendar-2004","year":2004,"date":"2004-01-13","category":"Мәдениет","title":"«Мәдени мұра» бағдарламасы бекітілді","description":"2004–2006 жылдарға арналған бағдарлама тарихи ескерткіштерді, қолжазбалар мен мәдени құндылықтарды зерттеу және қорғау жұмыстарын қамтыды.","sourceName":"«Әділет» құқықтық ақпарат жүйесі","sourceUrl":"https://old.adilet.zan.kz/kaz/docs/U040001277_/info","status":"verified","supplementary":true},{"id":"calendar-2007","year":2007,"date":"2007-04-14","category":"Экология","title":"Солтүстік Аралдың қалпына келуі суретке түсті","description":"NASA-ның Terra жерсерігі түсірген 2007 жылғы суретте Солтүстік Аралдың су айдыны 2005 жылмен салыстырғанда өзгергені көрінеді. Бұл суреттер су көлемін тікелей өлшемейді.","sourceName":"NASA Earth Observatory","sourceUrl":"https://science.nasa.gov/earth/earth-observatory/north-aral-sea-recovery-7645/","status":"verified","supplementary":true},{"id":"calendar-2008","year":2008,"date":"2008","category":"Экология","title":"Сарыарқа ЮНЕСКО-ның дүниежүзілік мұра тізіміне енді","description":"Солтүстік Қазақстанның далалары мен көлдері, соның ішінде Қорғалжын және Наурызым қорықтары, дүниежүзілік табиғи мұра ретінде тіркелді.","sourceName":"ЮНЕСКО Дүниежүзілік мұра орталығы","sourceUrl":"https://whc.unesco.org/en/list/1102/","status":"verified","supplementary":true},{"id":"calendar-2009","year":2009,"date":"2009-03-21","category":"Мемлекет","title":"Орталық Азиядағы ядролық қарудан азат аймақ туралы шарт күшіне енді","description":"Шарт Қазақстан мен Орталық Азияның тағы төрт мемлекеті үшін күшіне енді.","sourceName":"БҰҰ шарттар жинағы","sourceUrl":"https://treaties.un.org/Pages/showDetails.aspx?objid=080000028023b006","status":"verified","supplementary":true},{"id":"calendar-2012","year":2012,"date":"2012-12-14","category":"Мемлекет","title":"«Қазақстан–2050» стратегиясы таныстырылды","description":"Президенттің Қазақстан халқына Жолдауында 2050 жылға дейінгі даму стратегиясы ұсынылды.","sourceName":"Ақорда","sourceUrl":"https://www.akorda.kz/ru/addresses/addresses_of_president/poslanie-prezidenta-respubliki-kazahstan-nnazarbaeva-narodu-kazahstana-14-dekabrya-2012-g","status":"verified","supplementary":true},{"id":"calendar-2013","year":2013,"date":"2013-05-30","category":"Экология","title":"«Жасыл экономикаға» көшу тұжырымдамасы қабылданды","description":"Тұжырымдама табиғи ресурстарды ұтымды пайдалану мен қоршаған ортаға түсетін жүктемені азайту бағыттарын белгіледі.","sourceName":"«Әділет» құқықтық ақпарат жүйесі","sourceUrl":"https://adilet.zan.kz/kaz/docs/U1300000577","status":"verified","supplementary":true},{"id":"calendar-2016","year":2016,"date":"2016","category":"Экология","title":"Батыс Тянь-Шань ЮНЕСКО тізіміне енді","description":"Қазақстан, Қырғызстан және Өзбекстан аумағындағы Батыс Тянь-Шаньның табиғи нысандары дүниежүзілік мұра тізіміне енгізілді.","sourceName":"ЮНЕСКО Дүниежүзілік мұра орталығы","sourceUrl":"https://whc.unesco.org/en/list/1490/","status":"verified","supplementary":true},{"id":"calendar-2020","year":2020,"date":"2020","category":"Қоғам","title":"Волонтер жылы","description":"Президент жарлығымен 2020 жыл Волонтер жылы болып жарияланды.","sourceName":"«Әділет» құқықтық ақпарат жүйесі","sourceUrl":"https://adilet.zan.kz/kaz/docs/U1900000135","status":"verified","supplementary":true}]</script>
@@ -1185,230 +1158,28 @@ function selectCity(city) {
 }
 $$("[data-city]").forEach(button => button.addEventListener("click", () => selectCity(button.dataset.city)));
 
-const storageKey = "qazaqstan2061.capsule.v2";
-const legacyKey = "qazaqstan2061.capsule.v1";
-const form = $("#capsule-form");
-const noteInput = $("#capsule-message");
-const capsuleStatus = $("#capsule-status");
-let draft = null;
-let sealed = null;
-let persisted = false;
-let legacy = null;
-
-function resolveCard(value) {
-  const mission = value && missions[value.mission];
-  const choice = mission && Number.isInteger(value.choice) && mission.choices[value.choice];
-  if (!choice || typeof value.note !== "string" || value.note.length > 120) return null;
-  return { mission, choice, record: missionRecord(mission), code: mission.code + "-" + "ABC"[value.choice] };
-}
-
-function renderSeal() {
-  const card = resolveCard(draft);
-  const note = noteInput.value.trim();
-  const isSealed = Boolean(card && sealed && sealed.mission === draft.mission && sealed.choice === draft.choice && sealed.note === note);
-  const panel = $("#seal-card");
-  panel.classList.toggle("is-sealed", isSealed);
-  panel.dataset.seal = card ? draft.mission : "aral";
-  $("#seal-code").textContent = card ? "2061 · " + card.code : "FALCONS";
-  $("#seal-choice").textContent = card ? card.choice.title : "Қандай із қалдырасың?";
-  $("#seal-fact").textContent = card
-    ? (card.record ? card.record.year + " · " + card.record.title : "Архив дерегі жүктелуде…")
-    : "Шешім залына барып, бір тарихи дерекке сүйенген нұсқаны таңда.";
-  $("#seal-action").hidden = !card;
-  $("#seal-action").textContent = card ? card.choice.action : "";
-  $("#seal-note").hidden = !card || !note;
-  $("#seal-note").textContent = note;
-  $("#seal-empty").hidden = Boolean(card);
-  form.hidden = !card;
-  $("#saved-capsule").hidden = !isSealed;
-  const finale = $("#finale-note");
-  if (finale) finale.textContent = isSealed
-    ? "Сенің аманатың картада із қалдырды: «" + card.choice.title + "»."
-    : "Өткеннің ізі картада қалды. Болашаққа қандай із қалдырарыңды өзің шешесің.";
-  $("#saved-state").textContent = persisted ? "МӨР БАСЫЛДЫ · ОСЫ БРАУЗЕРДЕ САҚТАЛДЫ" : "МӨР БАСЫЛДЫ · ТЕК ОСЫ СЕАНСТА";
-  $("#capsule-count").textContent = noteInput.value.length + " / 120";
-}
-
-$("#mission-transfer").addEventListener("click", () => {
-  const choice = missionDecisions.get(missionId);
-  if (!Number.isInteger(choice)) return;
-  const same = sealed && sealed.mission === missionId && sealed.choice === choice;
-  draft = { mission: missionId, choice, note: same ? sealed.note : "" };
-  noteInput.value = draft.note;
-  $(".seal-personalize").open = Boolean(draft.note);
-  capsuleStatus.textContent = "";
-  renderSeal();
-});
-noteInput.addEventListener("input", () => {
-  capsuleStatus.textContent = "";
-  renderSeal();
-});
-form.addEventListener("submit", event => {
-  event.preventDefault();
-  if (!draft || !resolveCard(draft)) return;
-  draft.note = noteInput.value.trim().slice(0, 120);
-  noteInput.value = draft.note;
-  sealed = { ...draft, createdAt: new Date().toISOString() };
-  try {
-    localStorage.setItem(storageKey, JSON.stringify(sealed));
-    persisted = true;
-    capsuleStatus.textContent = "Ашықхат дайын. Файлды жүктеп алуға болады.";
-  } catch {
-    persisted = false;
-    capsuleStatus.textContent = "Браузерде сақтау қолжетімсіз. Ашықхатты жоғалтпау үшін файлды жүкте.";
-  }
-  renderSeal();
-});
-
-function download(blob, filename) {
-  const url = URL.createObjectURL(blob);
-  const anchor = make("a");
-  anchor.href = url;
-  anchor.download = filename;
-  document.body.append(anchor);
-  anchor.click();
-  anchor.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-function cardText(card, stamp) {
-  const source = card.record ? card.record.year + " · " + card.record.title + "\n" + card.record.sourceUrl : "Архив дерегі қолжетімсіз";
-  const note = stamp.note ? "\nМенің сөзім: " + stamp.note : "";
-  return "QAZAQSTAN 2061 — АМАНАТ МӨРІ " + card.code + "\n\n" +
-    "Тарихи дерек: " + source + "\n\n" +
-    "Ойдан құрастырылған жағдай: " + card.mission.title + "\nШешім: " + card.choice.title +
-    "\nБір қадам: " + card.choice.action + note + "\n\nЖергілікті ашықхат. 2061 жылға дейін сақталу кепілдігі берілмейді.\n";
-}
-$("#download-capsule").addEventListener("click", () => {
-  const card = resolveCard(sealed);
-  if (card) download(new Blob([cardText(card, sealed)], { type: "text/plain;charset=utf-8" }), "qazaqstan-2061-" + card.code + ".txt");
-});
-
-function drawTextBlock(ctx, value, x, y, maxWidth, lineHeight) {
-  let line = "";
-  let position = y;
-  for (const word of value.trim().split(/\s+/)) {
-    const next = line ? line + " " + word : word;
-    if (line && ctx.measureText(next).width > maxWidth) {
-      ctx.fillText(line, x, position);
-      position += lineHeight;
-      line = "";
-    }
-    if (ctx.measureText(word).width > maxWidth) {
-      for (const letter of word) {
-        if (line && ctx.measureText(line + letter).width > maxWidth) {
-          ctx.fillText(line, x, position);
-          position += lineHeight;
-          line = "";
-        }
-        line += letter;
-      }
-    } else {
-      line = line ? line + " " + word : word;
-    }
-  }
-  if (line) {
-    ctx.fillText(line, x, position);
-    position += lineHeight;
-  }
-  return position;
-}
-
-$("#download-image").addEventListener("click", () => {
-  const card = resolveCard(sealed);
-  if (!card) return;
-  const canvas = document.createElement("canvas");
-  canvas.width = 1200;
-  canvas.height = 840;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) {
-    capsuleStatus.textContent = "PNG жасау мүмкін болмады. TXT нұсқасын жүктеп ал.";
-    return;
-  }
-  ctx.fillStyle = "#f4efe2";
-  ctx.fillRect(0, 0, 1200, 840);
-  ctx.strokeStyle = "#12645d";
-  ctx.lineWidth = 2;
-  ctx.strokeRect(28, 28, 1144, 784);
-  ctx.fillStyle = "#12645d";
-  ctx.font = "bold 27px system-ui, sans-serif";
-  ctx.fillText("QAZAQSTAN 2061  /  АМАНАТ МӨРІ " + card.code, 64, 90);
-  ctx.fillStyle = "#142a2a";
-  ctx.font = "bold 64px Georgia, serif";
-  let y = drawTextBlock(ctx, card.choice.title, 64, 207, 790, 73);
-  ctx.font = "27px system-ui, sans-serif";
-  if (card.record) y = drawTextBlock(ctx, "Дерек: " + card.record.year + " · " + card.record.title, 64, y + 26, 790, 39);
-  y = drawTextBlock(ctx, "Бір қадам: " + card.choice.action, 64, y + 22, 790, 39);
-  if (sealed.note) {
-    ctx.font = "italic 27px system-ui, sans-serif";
-    drawTextBlock(ctx, "«" + sealed.note + "»", 64, y + 20, 790, 39);
-  }
-  ctx.strokeStyle = "#12645d";
-  ctx.lineWidth = 5;
-  [129, 112].forEach(radius => {
-    ctx.beginPath();
-    ctx.arc(1005, 250, radius, 0, Math.PI * 2);
-    ctx.stroke();
-  });
-  ctx.fillStyle = "#12645d";
-  ctx.textAlign = "center";
-  ctx.font = "bold 31px system-ui, sans-serif";
-  ctx.fillText(card.code, 1005, 232);
-  ctx.font = "bold 57px Georgia, serif";
-  ctx.fillText("2061", 1005, 302);
-  ctx.textAlign = "left";
-  ctx.font = "23px system-ui, sans-serif";
-  ctx.fillText("FALCONS  /  ОЙДАН ҚҰРАСТЫРЫЛҒАН СЦЕНАРИЙ", 64, 760);
-  canvas.toBlob(blob => {
-    if (blob) download(blob, "qazaqstan-2061-" + card.code + ".png");
-    else capsuleStatus.textContent = "PNG жүктелмеді. TXT нұсқасын таңда.";
-  }, "image/png");
-});
-
-$("#delete-capsule").addEventListener("click", () => {
-  try {
-    localStorage.removeItem(storageKey);
-  } catch {
-    if (persisted) {
-      capsuleStatus.textContent = "Ашықхатты браузер баптауларынан өшір.";
-      return;
-    }
-  }
-  sealed = null;
-  persisted = false;
-  noteInput.value = "";
-  $(".seal-personalize").open = false;
-  capsuleStatus.textContent = "Жергілікті ашықхат өшірілді.";
-  renderSeal();
-  form.querySelector('button[type="submit"]').focus();
-});
-
-try {
-  const saved = JSON.parse(localStorage.getItem(storageKey));
-  if (resolveCard(saved)) {
-    sealed = saved;
-    persisted = true;
-    draft = { ...saved };
-    missionId = saved.mission;
-    missionDecisions.set(saved.mission, saved.choice);
-    noteInput.value = saved.note;
-    $(".seal-personalize").open = Boolean(saved.note);
-  }
-  const prior = JSON.parse(localStorage.getItem(legacyKey));
-  if (prior && typeof prior.theme === "string" && typeof prior.message === "string" && prior.message.length <= 700) {
-    legacy = prior;
-    $("#legacy-capsule").hidden = false;
-  }
-} catch { /* Both sections remain available without browser storage. */ }
-$("#download-legacy").addEventListener("click", () => {
-  if (legacy) download(new Blob(["QAZAQSTAN 2061 — " + legacy.theme + "\n\n" + legacy.message], { type: "text/plain;charset=utf-8" }), "qazaqstan-2061-burynqy-hat.txt");
-});
-
 renderMission(missionId);
-renderSeal();
-const archiveLoaded = loadAchievements().then(() => {
-  renderEvidence();
-  renderSeal();
-});
+const archiveLoaded = loadAchievements().then(renderEvidence);
+
+// Only readers with a previously saved letter see the export link; stored data is not removed.
+try {
+  const old = JSON.parse(localStorage.getItem("qazaqstan2061.capsule.v2"));
+  const prior = JSON.parse(localStorage.getItem("qazaqstan2061.capsule.v1"));
+  const mission = old && Object.hasOwn(missions, old.mission) ? missions[old.mission] : null;
+  const choice = mission && Number.isInteger(old.choice) ? mission.choices[old.choice] : null;
+  const savedLetter = choice && typeof old.note === "string" && old.note.length <= 120
+    ? [mission.title, choice.title, choice.action, old.note].filter(Boolean).join("\n")
+    : prior && typeof prior.message === "string" && prior.message.length <= 700 ? prior.message : "";
+  if (savedLetter) {
+    const button = $("#amanat-download-saved");
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      const u = URL.createObjectURL(new Blob([savedLetter], {type:"text/plain;charset=utf-8"}));
+      const a = make("a"); a.href = u; a.download = "qazaqstan-2061-amanat.txt";
+      document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000);
+    });
+  }
+} catch { /* The conclusion works without browser storage. */ }
 
 "use strict";
 
